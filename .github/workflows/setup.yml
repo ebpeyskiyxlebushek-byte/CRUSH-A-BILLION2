@@ -30,3 +30,8 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
           curl -sS "https://api.telegram.org/bot${BOT_TOKEN}/getWebhookInfo" | python -m json.tool
+      - name: Check Bot Identity
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: |
+          curl -sS "https://api.telegram.org/bot${BOT_TOKEN}/getMe" | python -m json.tool
