@@ -24,4 +24,9 @@ jobs:
           WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
           BOT_USERNAME: crushabillionbot
           APP_URL: https://crush-a-billion2.vercel.app/
-          PAYMENTS_ENABLED: 'false'
+
+      - name: Check Webhook
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: |
+          curl -sS "https://api.telegram.org/bot${BOT_TOKEN}/getWebhookInfo" | python -m json.tool
